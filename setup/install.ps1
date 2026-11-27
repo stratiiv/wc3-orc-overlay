@@ -1,4 +1,4 @@
-# Puts the same setup on another PC: the DLL and hints in WFE's Libraries, the WFE config,
+# Puts the same setup on another PC: the DLL in WFE's Libraries (camera only, hints off), the WFE config,
 # no icons with a wrong letter, default hotkeys, the saved camera.
 # Needs Warcraft III 1.26a and WFE in the game folder. Close the game and WFE first.
 #   powershell -ExecutionPolicy Bypass -File setup\install.ps1 ["C:\path\to\Warcraft 3"]
@@ -17,7 +17,8 @@ function Install-Files {
 
     New-Item -ItemType Directory -Force "$GameDir\Libraries", "$GameDir\Profiles" | Out-Null
     Copy-Item $Dll "$GameDir\Libraries\orc_hints.dll" -Force
-    Copy-Item "$repo\orc_hints.txt" "$GameDir\Libraries\orc_hints.txt" -Force
+    # Hints are off: without orc_hints.txt the DLL shows nothing. Copy the file there to turn them back on.
+    Remove-Item "$GameDir\Libraries\orc_hints.txt" -ErrorAction SilentlyContinue
 
     $ini = "$GameDir\Profiles\WFEConfig.ini"
     if (Test-Path $ini) { Copy-Item $ini "$ini.before_orc_hints" -Force }

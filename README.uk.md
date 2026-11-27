@@ -20,7 +20,7 @@
 
 | Файл | Що робить |
 |------|-----------|
-| `orc_hints.txt` | Підказки. Звичайний текст; редагуйте чи перекладайте, перезбирати нічого не треба. |
+| `orc_hints.txt` | Підказки. Звичайний текст; редагуйте чи перекладайте, перезбирати нічого не треба. Стандартно вимкнені: скрипт їх не копіює; щоб увімкнути, покладіть файл поруч із DLL. |
 | `orc.c`, `d3d8hook.c`, `d3d9hook.c`, `orc.h` | Код `orc_hints.dll`. |
 | `make_grid_keys.py` | Збирає сітковий `CustomKeys.txt` з файлів вашої гри: позиції кнопок бере з `Units\*Func.txt` в MPQ, підказки — з `CustomKeysSample.txt` гри (тому мова та сама, що в грі). Має крихітний читач MPQ на стандартній бібліотеці. |
 | `build.cmd` | Збирає DLL. |
@@ -32,7 +32,7 @@
 Перевірено на Warcraft III 1.26a, Windows 11.
 
 1. Встановіть WFE (Warcraft Feature Extender) і скопіюйте
-   `orc_hints.dll` та `orc_hints.txt` у його папку `Libraries`.
+   `orc_hints.dll` у його папку `Libraries` (і `orc_hints.txt` туди ж, якщо потрібні підказки).
 2. У `Profiles\WFEConfig.ini`, розділ `[LAUNCHER]`, поставте `LOAD_ADD_LIBRARIES = yes`, `AUTOINJECTOR = yes`,
    `PROCESS_SEARCH_DELAY = 10000` і `AUTOINJECT_WFE = no`, а гру запускайте через **Launch**. Приблизно за 10 секунд WFE сам завантажить
    свою DLL і цю, без кнопки **Inject**. WFE пробує лише раз на процес гри й здається, якщо вікно ще не готове, тому його миттєвий інжект

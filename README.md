@@ -20,7 +20,7 @@ It also adds:
 
 | File | What it does |
 |------|--------------|
-| `orc_hints.txt` | The hints. Plain text, Ukrainian; edit or translate it, no rebuild needed. |
+| `orc_hints.txt` | The hints. Plain text, Ukrainian; edit or translate it, no rebuild needed. Off by default: the installer does not copy it; put it next to the DLL to turn the hints on. |
 | `orc.c`, `d3d8hook.c`, `d3d9hook.c`, `orc.h` | Source of `orc_hints.dll`. |
 | `make_grid_keys.py` | Builds a grid `CustomKeys.txt` from your own game files: button positions come from `Units\*Func.txt` in the MPQs, tooltips from the game's `CustomKeysSample.txt` (so they stay in your game's language). Includes a tiny standard-library MPQ reader. |
 | `build.cmd` | Builds the DLL. |
@@ -32,7 +32,7 @@ A prebuilt `orc_hints.dll` is in [Releases](https://github.com/stratiiv/wc3-orc-
 Tested on Warcraft III 1.26a, Windows 11.
 
 1. Install WFE (Warcraft Feature Extender) and copy `orc_hints.dll`
-   and `orc_hints.txt` into its `Libraries` folder.
+   into its `Libraries` folder (add `orc_hints.txt` there too if you want the hints).
 2. In `Profiles\WFEConfig.ini`, section `[LAUNCHER]`, set `LOAD_ADD_LIBRARIES = yes`, `AUTOINJECTOR = yes`,
    `PROCESS_SEARCH_DELAY = 10000` and `AUTOINJECT_WFE = no`, then start the game with **Launch**. About 10 seconds later WFE loads its
    DLL and this one with no **Inject** click. WFE tries only once per game process and gives up if the game window isn't ready yet,
